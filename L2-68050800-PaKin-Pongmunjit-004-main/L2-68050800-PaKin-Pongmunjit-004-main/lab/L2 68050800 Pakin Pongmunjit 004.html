@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery</title>
+    <style>
+        /* ตั้งค่าพื้นฐาน */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background-color: #f4f4f4;
+        }
+
+        /* Header สีดำ */
+        header {
+            background-color: #000000;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        header h1 {
+            margin: 0;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        /* ส่วนเนื้อหา (Gallery) */
+        main {
+            flex: 1;
+            max-width: 1000px; /* กำหนดความกว้างสูงสุดให้พอดี */
+            margin: 40px auto;
+            padding: 0 20px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        /* การตั้งค่า Grid 3x3 */
+        .gallery-grid {
+            display: grid;
+            /* ค่าเริ่มต้นสำหรับมือถือ ให้เป็น 1 คอลัมน์ */
+            grid-template-columns: 1fr;
+            gap: 20px; /* ระยะห่างระหว่างรูป */
+        }
+
+        /* สำหรับหน้าจอที่กว้างกว่า 768px (เช่น แท็บเล็ต, PC) ให้เป็น 3 คอลัมน์ */
+        @media (min-width: 768px) {
+            .gallery-grid {
+                /* นี่คือหัวใจสำคัญ: บังคับให้เป็น 3 คอลัมน์เท่าๆ กัน */
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .gallery-item {
+            background-color: #ddd;
+            border-radius: 12px;
+            overflow: hidden;
+            aspect-ratio: 3 / 2; /* สัดส่วนภาพคงที่ */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px); /* ขยับขึ้นเล็กน้อยเมื่อเอาเมาส์ชี้ */
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* ให้ภาพเต็มพื้นที่โดยไม่เสียสัดส่วน */
+            display: block;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #222;
+            color: #aaa;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>GALLERY</h1>
+    </header>
+
+    <main>
+        <div class="gallery-grid">
+            <div class="gallery-item"><img src="Image/cute demon.png" alt="Image 1"></div>
+            <div class="gallery-item"><img src="Image/killer.png" alt="Image 2"></div>
+            <div class="gallery-item"><img src="Image/makima.png" alt="Image 3"></div>
+            <div class="gallery-item"><img src="Image/mikasa.png" alt="Image 4"></div>
+            <div class="gallery-item"><img src="Image/nami.png" alt="Image 5"></div>
+            <div class="gallery-item"><img src="Image/Violet.png" alt="Image 6"></div>
+            <div class="gallery-item"><img src="Image/wow.png" alt="Image 7"></div>
+            <div class="gallery-item"><img src="Image/cat.avif" alt="Image 8"></div>
+            <div class="gallery-item"><img src="Image/frerem.avif" alt="Image 9"></div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 All Rights Reserved. 68050800 Pakin Pongmunjit</p>
+    </footer>
+
+</body>
+</html>
